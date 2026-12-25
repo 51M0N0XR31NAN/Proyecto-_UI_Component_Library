@@ -1,0 +1,15 @@
+<div class="min-h-screen bg-slate-100">
+  <ui-header />
+  <div class="flex">
+    <ui-rail />
+    <div class="flex-1 min-w-0 space-bg">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 grid lg:grid-cols-12 gap-4 items-start">
+        <main class="lg:col-span-9 bg-white rounded-2xl p-5 sm:p-8">
+          <router-outlet />
+        </main>
+        <ui-sidebar class="lg:col-span-3 block" />
+      </div>
+    </div>
+  </div>
+  <ui-footer />
+</div>

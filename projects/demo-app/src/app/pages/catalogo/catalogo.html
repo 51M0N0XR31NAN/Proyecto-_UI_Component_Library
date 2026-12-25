@@ -1,0 +1,24 @@
+<div class="min-h-screen bg-slate-100">
+  <ui-header />
+  <div class="flex">
+    <ui-rail />
+    <div class="flex-1 min-w-0 space-bg">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 grid lg:grid-cols-12 gap-4 items-start">
+        <main class="lg:col-span-9 bg-white rounded-2xl p-5 sm:p-8">
+          <h1 class="text-3xl font-bold text-slate-900 capitalize">{{ category() }}</h1>
+          <p class="mb-6 text-slate-600" aria-live="polite">{{ cards().length }} resultados</p>
+
+          <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-5">
+            @for (card of cards(); track card.id) {
+              <ui-post-card [post]="card" />
+            } @empty {
+              <p>No hay resultados. <a routerLink="." class="underline">Quitar filtros</a></p>
+            }
+          </div>
+        </main>
+        <ui-sidebar class="lg:col-span-3 block" />
+      </div>
+    </div>
+  </div>
+  <ui-footer />
+</div>

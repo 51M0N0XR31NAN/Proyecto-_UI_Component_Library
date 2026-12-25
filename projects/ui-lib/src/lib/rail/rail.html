@@ -1,0 +1,8 @@
+<nav aria-label="Accesos rápidos" class="sticky top-16 flex flex-col gap-2 py-4">
+  @for (item of items; track item.label) {
+    <a href="#" class="flex flex-col items-center py-2 text-slate-700 hover:text-purple-700">
+      <span aria-hidden="true" class="text-xl">{{ item.icon }}</span>
+      <span class="text-xs">{{ item.label }}</span>
+    </a>
+  }
+</nav>

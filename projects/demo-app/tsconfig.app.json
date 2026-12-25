@@ -5,6 +5,14 @@
   "compilerOptions": {
   "rootDir": "./src",
   "outDir": "../../out-tsc/app",
+  "paths": {
+      "ui-lib": [
+        "../../dist/ui-lib"
+      ],
+      "ui-lib/*": [
+        "../../dist/ui-lib/*"
+      ]
+    },
   "types": ["node"]
   },
   "include": ["src/**/*.ts"],

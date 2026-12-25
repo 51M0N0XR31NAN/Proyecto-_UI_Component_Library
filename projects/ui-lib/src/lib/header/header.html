@@ -1,0 +1,23 @@
+<header class="sticky top-0 z-50 bg-slate-100 border-b border-slate-200">
+  <div class="flex flex-wrap items-center justify-between gap-3 min-h-16 px-4 py-2">
+    <a routerLink="/personajes" class="text-2xl font-extrabold text-purple-950">{{ logoText() }}</a>
+
+    <form role="search" class="order-last sm:order-none flex w-full sm:max-w-sm"
+          (submit)="$event.preventDefault(); go(category() || 'personajes', box.value)">
+      <input #box type="search" [value]="term()" aria-label="Buscar por nombre" placeholder="Buscar por nombre"
+             class="flex-1 min-w-0 px-4 py-2 text-sm bg-white border border-slate-300 rounded-l-lg" />
+      <button type="submit" aria-label="Buscar" class="px-3 bg-purple-900 text-white rounded-r-lg">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" />
+        </svg>
+      </button>
+    </form>
+
+    <select #sel aria-label="Categoría" (change)="go(sel.value)" class="px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg">
+      <option value="" disabled [selected]="!category()">Categorías</option>
+      @for (c of ['personajes', 'ubicaciones', 'episodios']; track c) {
+        <option [value]="c" [selected]="c === category()">{{ c }}</option>
+      }
+    </select>
+  </div>
+</header>

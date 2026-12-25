@@ -1,0 +1,11 @@
+<aside class="space-y-4">
+  @for (group of groups; track group.title) {
+    <nav [attr.aria-label]="group.title" class="bg-white rounded-2xl p-5 border border-slate-200">
+      <h3 class="font-semibold text-slate-900 mb-2">{{ group.title }}</h3>
+      @for (link of group.links; track link.label) {
+        <a [routerLink]="link.path" [queryParams]="link.query"
+           class="block py-1.5 text-sm text-slate-600 hover:text-purple-700">{{ link.label }}</a>
+      }
+    </nav>
+  }
+</aside>

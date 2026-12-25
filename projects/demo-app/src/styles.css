@@ -1,3 +1,13 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+.space-bg {
+  background-color: #05030f;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgb(34 211 238 / 45%) 0, transparent 14rem),
+    radial-gradient(circle at 88% 4%, rgb(217 70 239 / 45%) 0, transparent 16rem),
+    radial-gradient(white 1px, transparent 1.5px),
+    linear-gradient(rgb(139 92 246 / 25%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(139 92 246 / 25%) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 47px 53px, 110px 110px, 110px 110px;
+}
