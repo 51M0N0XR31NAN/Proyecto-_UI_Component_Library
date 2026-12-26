@@ -1,8 +1,10 @@
-import { Component } from '@angular/core';
-
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-inicio',
-  template: `<h1 class="text-3xl font-bold">Inicio</h1>
-    <p>Bienvenido al blog de Rick and Morty.</p>`,
+  imports: [RouterLink],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './inicio.html',
+  styleUrl: './inicio.css',
 })
 export class Inicio {}

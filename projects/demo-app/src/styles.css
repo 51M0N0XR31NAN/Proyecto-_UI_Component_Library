@@ -1,13 +1,21 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+:root {
+  --fondo-jpg: url('../public/img/fondo.jpg');
+}
+
+body { @apply bg-royal-deep text-white; }
+:focus-visible { outline: 2px solid #00e5ff; outline-offset: 2px; }
+
 .space-bg {
-  background-color: #05030f;
+  background-color: #050f33;
   background-image:
-    radial-gradient(circle at 12% 8%, rgb(34 211 238 / 45%) 0, transparent 14rem),
-    radial-gradient(circle at 88% 4%, rgb(217 70 239 / 45%) 0, transparent 16rem),
+    var(--fondo-jpg),
+    radial-gradient(circle at 10% 10%, rgb(57 255 20 / 22%), transparent 22rem),
+    radial-gradient(circle at 90% 30%, rgb(0 229 255 / 25%), transparent 26rem),
     radial-gradient(white 1px, transparent 1.5px),
-    linear-gradient(rgb(139 92 246 / 25%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(139 92 246 / 25%) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 47px 53px, 110px 110px, 110px 110px;
+    radial-gradient(#00e5ff 1px, transparent 1.5px);
+  background-size: cover, 100% 100%, 100% 100%, 67px 73px, 131px 113px;
+  background-position: center;
 }

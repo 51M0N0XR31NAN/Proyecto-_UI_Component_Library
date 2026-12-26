@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, map } from 'rxjs';
@@ -11,7 +11,12 @@ import { filter, map } from 'rxjs';
 })
 export class UiHeader {
   private readonly router = inject(Router);
-  readonly logoText = input('Rick & Blog');
+  readonly logoText = input('Rick y Morty');
+  readonly logoSrc = input('img/logo.png');
+  /** Sugerencias para el buscador. */
+  readonly suggestions = input<string[]>([]);
+  /** Se emite al escribir en el buscador. */
+  readonly searchChange = output<{ category: string; term: string }>();
 
   private readonly url = toSignal(
     this.router.events.pipe(

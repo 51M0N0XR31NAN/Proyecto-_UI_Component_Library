@@ -1,0 +1,31 @@
+<section class="explorer">
+  <header class="explorer__header">
+    <div>
+      <h1 class="explorer__title">Explora</h1>
+      <p class="explorer__subtitle">Resultados aleatorios del multiverso.</p>
+    </div>
+    <ui-button
+      label="Cargar otros"
+      variant="primary"
+      size="sm"
+      [disabled]="loading()"
+      (clicked)="loadRandomCharacters()"
+    />
+  </header>
+  <nav class="explorer__links" aria-label="Categorías">
+    <a routerLink="/personajes" class="explorer__link">Personajes</a>
+    <a routerLink="/ubicaciones" class="explorer__link">Ubicaciones</a>
+    <a routerLink="/episodios" class="explorer__link">Episodios</a>
+  </nav>
+  @if (loading()) {
+    <p class="explorer__loading">Cargando personajes...</p>
+  } @else if (failed()) {
+    <p role="alert" class="explorer__loading">No se pudo consultar la API.</p>
+  } @else {
+    <div class="explorer__grid">
+      @for (character of characters(); track character.id) {
+        <a [routerLink]="['/detalle', 'personajes', character.id]"><ui-post-card [post]="character" /></a>
+      }
+    </div>
+  }
+</section>

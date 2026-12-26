@@ -1,24 +1,27 @@
-<div class="min-h-screen bg-slate-100">
-  <ui-header />
-  <div class="flex">
-    <ui-rail />
-    <div class="flex-1 min-w-0 space-bg">
-      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 grid lg:grid-cols-12 gap-4 items-start">
-        <main class="lg:col-span-9 bg-white rounded-2xl p-5 sm:p-8">
-          <h1 class="text-3xl font-bold text-slate-900 capitalize">{{ category() }}</h1>
-          <p class="mb-6 text-slate-600" aria-live="polite">{{ cards().length }} resultados</p>
+<h1 class="catalogo__title">{{ category() }}</h1>
 
-          <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-5">
-            @for (card of cards(); track card.id) {
-              <ui-post-card [post]="card" />
-            } @empty {
-              <p>No hay resultados. <a routerLink="." class="underline">Quitar filtros</a></p>
-            }
-          </div>
-        </main>
-        <ui-sidebar class="lg:col-span-3 block" />
-      </div>
-    </div>
+@if (state().loading) {
+  <p class="catalogo__count">Cargando...</p>
+} @else if (state().error) {
+  <p role="alert" class="catalogo__count">{{ state().error }}</p>
+} @else {
+  <p class="catalogo__count" aria-live="polite">{{ state().total }} resultados</p>
+  <div class="catalogo__grid">
+    @for (card of state().items; track card.id) {
+      <a [routerLink]="['/detalle', category(), card.id]"><ui-post-card [post]="card" /></a>
+    } @empty {
+      <p>No hay resultados. <a routerLink="." class="catalogo__reset">Quitar filtros</a></p>
+    }
   </div>
-  <ui-footer />
-</div>
+  @if (state().pages > 1) {
+    <nav class="catalogo__pager" aria-label="Páginas">
+      @if (current() > 1) {
+        <a routerLink="." [queryParams]="{ page: current() - 1 }" queryParamsHandling="merge">Anterior</a>
+      }
+      <span>{{ current() }} de {{ state().pages }}</span>
+      @if (current() < state().pages) {
+        <a routerLink="." [queryParams]="{ page: current() + 1 }" queryParamsHandling="merge">Siguiente</a>
+      }
+    </nav>
+  }
+}

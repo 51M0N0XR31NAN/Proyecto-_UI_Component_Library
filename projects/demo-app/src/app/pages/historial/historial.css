@@ -1,0 +1,6 @@
+.historial__title {
+  @apply text-2xl sm:text-3xl font-bold font-display text-white;
+}
+.historial__text {
+  @apply mt-2 text-blue-100;
+}

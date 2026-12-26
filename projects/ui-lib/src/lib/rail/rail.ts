@@ -4,7 +4,10 @@ import { RouterLink } from '@angular/router';
 @Component({
   selector: 'ui-rail',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'hidden md:block w-20 shrink-0 bg-slate-100' },
+  host: {
+    class:
+      'fixed bottom-0 inset-x-0 z-40 bg-royal-deep border-t border-neon-blue/40 md:static md:w-20 md:shrink-0 md:border-t-0 md:border-r',
+  },
   imports: [RouterLink],
   templateUrl: './rail.html',
 })

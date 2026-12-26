@@ -1,0 +1,16 @@
+<section>
+  <h1 class="historial__title">Historial</h1>
+  <ul class="mt-4 space-y-2">
+    @for (entry of history.entries(); track entry.url) {
+      <li>
+        <a [routerLink]="entry.url.split('?')[0]" [queryParams]="query(entry.url)" class="text-neon-blue underline">{{ entry.label }}</a>
+        <span class="ml-2 text-xs text-blue-100">{{ entry.date | date: 'd/M/yyyy, h:mm a' }}</span>
+      </li>
+    } @empty {
+      <li class="historial__text">Todavía no hay actividad.</li>
+    }
+  </ul>
+  @if (history.entries().length) {
+    <button type="button" (click)="history.clear()" class="mt-6 rounded-lg bg-neon-green px-4 py-2 font-bold text-royal-deep">Borrar historial</button>
+  }
+</section>

@@ -1,0 +1,7 @@
+.inicio__title { @apply mt-6 font-display text-3xl sm:text-5xl font-bold text-white; }
+.inicio__text { @apply mt-3 mx-auto max-w-xl text-blue-100 leading-relaxed; }
+.inicio__cta { @apply inline-block mt-6 rounded-full bg-neon-green px-7 py-3 font-bold text-royal-deep hover:bg-neon-blue; }
+.inicio__secciones { @apply mt-10 grid gap-4 md:grid-cols-3; }
+.inicio__seccion { @apply block rounded-xl border-t-4 bg-royal-deep p-5 hover:bg-black/40; }
+.inicio__seccion h2 { @apply font-display text-xl text-white; }
+.inicio__seccion p { @apply mt-2 text-sm text-blue-100; }

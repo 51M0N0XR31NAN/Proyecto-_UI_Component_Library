@@ -1,10 +1,15 @@
-<aside class="space-y-4">
+<aside class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4">
   @for (group of groups; track group.title) {
-    <nav [attr.aria-label]="group.title" class="bg-white rounded-2xl p-5 border border-slate-200">
-      <h3 class="font-semibold text-slate-900 mb-2">{{ group.title }}</h3>
+    <nav [attr.aria-label]="group.title" class="bg-royal/90 rounded-2xl p-4 sm:p-5 border border-neon-blue/40">
+      <h3 class="font-display font-bold text-neon-green mb-2">{{ group.title }}</h3>
       @for (link of group.links; track link.label) {
-        <a [routerLink]="link.path" [queryParams]="link.query"
-           class="block py-1.5 text-sm text-slate-600 hover:text-purple-700">{{ link.label }}</a>
+        <a
+          [routerLink]="link.path"
+          [queryParams]="link.query"
+          class="block py-1.5 text-sm text-white hover:text-neon-blue"
+        >
+          {{ link.label }}
+        </a>
       }
     </nav>
   }

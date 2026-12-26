@@ -1,0 +1,24 @@
+.explorer {
+  @apply space-y-6;
+}
+.explorer__header {
+  @apply flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between;
+}
+.explorer__title {
+  @apply text-2xl sm:text-3xl font-bold font-display text-white;
+}
+.explorer__subtitle {
+  @apply text-sm text-blue-100 mt-1;
+}
+.explorer__links {
+  @apply flex flex-wrap gap-3 text-sm;
+}
+.explorer__link {
+  @apply text-neon-blue font-medium underline underline-offset-2 transition-colors hover:text-neon-green;
+}
+.explorer__loading {
+  @apply py-8 text-sm text-blue-100;
+}
+.explorer__grid {
+  @apply grid grid-cols-1 xl:grid-cols-2 gap-5;
+}

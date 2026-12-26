@@ -31,7 +31,7 @@ export class UiButton {
       'inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed';
 
     const variants: Record<ButtonVariant, string> = {
-      primary: 'bg-indigo-600 text-white hover:bg-indigo-700 focus:ring-indigo-500',
+      primary: 'bg-neon-green text-royal-deep hover:bg-neon-blue focus:ring-neon-blue',
       secondary: 'bg-emerald-500 text-white hover:bg-emerald-600 focus:ring-emerald-400',
       outline: 'border-2 border-indigo-600 text-indigo-600 hover:bg-indigo-50 focus:ring-indigo-500',
       ghost: 'text-slate-700 hover:bg-slate-100 focus:ring-slate-400',

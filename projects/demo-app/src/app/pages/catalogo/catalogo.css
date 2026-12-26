@@ -1,0 +1,6 @@
+.catalogo__title { @apply font-display text-3xl font-bold capitalize text-white; }
+.catalogo__count { @apply mt-1 mb-5 text-sm text-blue-100; }
+.catalogo__grid { @apply grid grid-cols-1 xl:grid-cols-2 gap-5; }
+.catalogo__reset { @apply text-neon-blue underline; }
+.catalogo__pager { @apply mt-6 flex justify-center gap-6 font-bold; }
+.catalogo__pager a { @apply text-neon-blue hover:text-neon-green; }

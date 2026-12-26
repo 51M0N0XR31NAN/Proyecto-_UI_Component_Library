@@ -1,0 +1,24 @@
+<a [routerLink]="['/', category()]" class="text-neon-blue underline">Volver a {{ category() }}</a>
+
+@if (view().data; as d) {
+  <article class="mt-4 flex flex-col sm:flex-row gap-6">
+    @if (d.image) {
+      <img [src]="d.image" [alt]="d.title" class="w-full sm:w-64 h-auto self-start rounded-xl border-2 border-neon-green" />
+    }
+    <div>
+      <h1 class="font-display text-3xl font-bold text-neon-green">{{ d.title }}</h1>
+      <dl class="mt-4 space-y-2">
+        @for (field of d.fields; track field.label) {
+          <div>
+            <dt class="text-sm text-neon-blue">{{ field.label }}</dt>
+            <dd>{{ field.value }}</dd>
+          </div>
+        }
+      </dl>
+    </div>
+  </article>
+} @else if (view().error) {
+  <p role="alert" class="mt-4">No se pudo cargar la ficha.</p>
+} @else {
+  <p class="mt-4">Cargando...</p>
+}

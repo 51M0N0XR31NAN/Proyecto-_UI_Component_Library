@@ -1,0 +1,18 @@
+.home-shell {
+  @apply min-h-screen flex flex-col bg-royal-deep;
+}
+.home-body {
+  @apply flex flex-1 min-w-0;
+}
+.home-stage {
+  @apply flex-1 min-w-0;
+}
+.home-grid {
+  @apply max-w-7xl mx-auto px-3 sm:px-6 py-4 pb-20 md:pb-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start;
+}
+.home-main {
+  @apply lg:col-span-9 min-w-0 bg-royal/90 border border-neon-blue/40 rounded-2xl p-4 sm:p-8;
+}
+.home-sidebar {
+  @apply lg:col-span-3 block min-w-0;
+}

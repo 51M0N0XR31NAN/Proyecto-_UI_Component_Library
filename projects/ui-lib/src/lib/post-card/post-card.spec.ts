@@ -1,21 +1,27 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
-import { PostCard } from './post-card';
-
-describe('PostCard', () => {
-  let component: PostCard;
-  let fixture: ComponentFixture<PostCard>;
-
+import { UiPostCard } from './post-card';
+describe('UiPostCard', () => {
+  let component: UiPostCard;
+  let fixture: ComponentFixture<UiPostCard>;
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PostCard],
+      imports: [UiPostCard],
     }).compileComponents();
-
-    fixture = TestBed.createComponent(PostCard);
+    fixture = TestBed.createComponent(UiPostCard);
+    fixture.componentRef.setInput('post', {
+      id: 1,
+      title: 'Ejemplo',
+      category: 'Categoría',
+      excerpt: 'Detalle',
+      date: 'Hoy',
+      status: 'alive',
+      statusText: 'Vivo - Humano',
+      variant: 'horizontal',
+      details: [{ label: 'Campo', value: 'Valor' }],
+    });
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
-
   it('should create', () => {
     expect(component).toBeTruthy();
   });
